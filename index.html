@@ -37,10 +37,21 @@
                         phoneFloat: {
                             '0%, 100%': { transform: 'translateY(0px) rotate(-1deg)' },
                             '50%': { transform: 'translateY(-10px) rotate(1deg)' },
+                        },
+                        lightBurst: {
+                            '0%': { boxShadow: '0 0 0 0 rgba(56, 189, 248, 0.9), 0 0 28px 6px rgba(96, 165, 250, 0.85)', filter: 'brightness(1.35)' },
+                            '50%': { boxShadow: '0 0 0 18px rgba(56, 189, 248, 0), 0 0 42px 10px rgba(129, 140, 248, 0.65)', filter: 'brightness(1.25)' },
+                            '100%': { boxShadow: '0 14px 30px -8px rgba(37, 99, 235, 0.45)', filter: 'brightness(1)' },
+                        },
+                        shimmerSweep: {
+                            '0%': { transform: 'translateX(-150%) skewX(-25deg)' },
+                            '100%': { transform: 'translateX(250%) skewX(-25deg)' },
                         }
                     },
                     animation: {
                         'phone-float': 'phoneFloat 5s ease-in-out infinite',
+                        'light-burst': 'lightBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'shimmer-sweep': 'shimmerSweep 0.85s ease-out forwards',
                     }
                 }
             }
@@ -51,6 +62,33 @@
             background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
                               linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
             background-size: 32px 32px;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        .btn-luminous {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .btn-luminous .light-beam {
+            position: absolute;
+            inset: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), rgba(186, 230, 253, 0.9), transparent);
+            transform: translateX(-160%) skewX(-25deg);
+            pointer-events: none;
+            z-index: 20;
+        }
+        .btn-luminous.is-glowing {
+            animation: lightBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .btn-luminous.is-glowing .light-beam {
+            animation: shimmerSweep 0.85s ease-out forwards;
         }
     </style>
 </head>
@@ -79,15 +117,21 @@
                     <a href="#features" class="px-4 py-1.5 rounded-xl hover:bg-white hover:text-brand-600 transition-all" data-i18n="nav_features">Features</a>
                     <a href="#how-to-use" class="px-4 py-1.5 rounded-xl hover:bg-white hover:text-brand-600 transition-all" data-i18n="nav_guide">How to Use</a>
                     <a href="#privacy" class="px-4 py-1.5 rounded-xl hover:bg-white hover:text-brand-600 transition-all" data-i18n="nav_privacy">Privacy</a>
+                    <a href="#faq" class="px-4 py-1.5 rounded-xl hover:bg-white hover:text-brand-600 transition-all" data-i18n="nav_faq">FAQ</a>
                     <a href="#developer" class="px-4 py-1.5 rounded-xl hover:bg-white hover:text-brand-600 transition-all" data-i18n="nav_dev">Developer</a>
                 </nav>
 
-                <!-- Right Controls: Language Switcher & Mobile Menu Button -->
-                <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+                <!-- Right Controls: Share, Language Switcher & Mobile Menu Button -->
+                <div class="flex items-center space-x-2 sm:space-x-2.5 shrink-0">
+                    <button type="button" onclick="shareWebsite()" title="Share HishabPro" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-600 border border-slate-200/80 transition flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span class="hidden lg:inline" data-i18n="btn_share">Share</span>
+                    </button>
+
                     <div class="flex items-center bg-white hover:bg-slate-50 transition rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 border border-slate-200">
                         <i class="fa-solid fa-globe text-brand-600 mr-1.5 sm:mr-2 text-xs sm:text-sm"></i>
                         <select id="languageSelector" aria-label="Select Language" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer pr-1">
-                            <option value="en">English</option>
+                            <option value="en" selected>English</option>
                             <option value="bn">বাংলা</option>
                             <option value="hi">हिन्दी</option>
                         </select>
@@ -105,6 +149,7 @@
             <a href="#features" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" data-i18n="nav_features">Features</a>
             <a href="#how-to-use" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" data-i18n="nav_guide">How to Use</a>
             <a href="#privacy" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" data-i18n="nav_privacy">Privacy</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" data-i18n="nav_faq">FAQ</a>
             <a href="#developer" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" data-i18n="nav_dev">Developer</a>
         </div>
     </header>
@@ -137,8 +182,9 @@
 
                     <!-- Primary Action Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-                        <a id="primaryDownloadBtn" href="https://github.com/RussellPrivateLTD/HishabPro/releases/latest" target="_blank" rel="noopener noreferrer" onclick="handleDownloadClick()" class="w-full sm:w-auto group flex items-center justify-center space-x-3.5 bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-[0_14px_30px_-8px_rgba(37,99,235,0.45)] transition-all transform hover:-translate-y-0.5">
-                            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                        <a id="primaryDownloadBtn" href="https://github.com/RussellPrivateLTD/HishabPro/releases/latest" target="_blank" rel="noopener noreferrer" onclick="handleDownloadClick(this)" class="btn-luminous w-full sm:w-auto group flex items-center justify-center space-x-3.5 bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-[0_14px_30px_-8px_rgba(37,99,235,0.45)] ring-1 ring-white/25 transition-all transform hover:-translate-y-0.5">
+                            <span class="light-beam" aria-hidden="true"></span>
+                            <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shadow-inner">
                                 <i class="fa-brands fa-android text-2xl text-emerald-300"></i>
                             </div>
                             <div class="text-left">
@@ -201,8 +247,8 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Smartphone App Preview Mockup -->
-                <div class="lg:col-span-5 flex justify-center relative">
+                <!-- Right Column: Interactive Smartphone App Preview Mockup -->
+                <div class="lg:col-span-5 flex flex-col items-center relative">
                     <div class="absolute inset-0 bg-gradient-to-tr from-brand-500/20 via-indigo-500/15 to-transparent rounded-full blur-3xl scale-90 pointer-events-none"></div>
 
                     <div class="relative w-full max-w-[310px] sm:max-w-[325px] bg-slate-900 rounded-[2.85rem] p-3 shadow-[0_25px_60px_-15px_rgba(15,23,42,0.35)] border-[5px] border-slate-800 ring-1 ring-white/20 animate-phone-float hover:[animation-play-state:paused]">
@@ -216,22 +262,22 @@
                                     <p class="text-[10px] font-semibold text-slate-400" data-i18n="mock_welcome">Welcome Back</p>
                                     <p class="text-sm font-black text-slate-900">HishabPro</p>
                                 </div>
-                                <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-extrabold text-[11px] flex items-center justify-center">
-                                    RPL
-                                </div>
+                                <button type="button" onclick="resetDemoPhone()" title="Reset Demo" class="px-2.5 py-1 rounded-full bg-brand-100 hover:bg-brand-200 text-brand-700 font-extrabold text-[10px] transition">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i>RPL
+                                </button>
                             </div>
 
-                            <div class="bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl p-4 text-white shadow-lg mb-4">
+                            <div class="bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl p-4 text-white shadow-lg mb-4 transition-all">
                                 <p class="text-[11px] text-blue-100 font-medium" data-i18n="mock_balance_label">Net Monthly Balance</p>
-                                <p class="text-2xl font-extrabold tracking-tight mt-0.5">৳ 24,850.00</p>
+                                <p id="demoBalance" class="text-2xl font-extrabold tracking-tight mt-0.5">৳ 24,850.00</p>
                                 <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/15 text-xs">
                                     <div>
                                         <span class="text-emerald-300 text-[10px] block" data-i18n="mock_income">Income</span>
-                                        <span class="font-bold">+ ৳ 35,000</span>
+                                        <span id="demoIncome" class="font-bold">+ ৳ 35,000</span>
                                     </div>
                                     <div>
                                         <span class="text-rose-300 text-[10px] block" data-i18n="mock_expense">Expense</span>
-                                        <span class="font-bold">- ৳ 10,150</span>
+                                        <span id="demoExpense" class="font-bold">- ৳ 10,150</span>
                                     </div>
                                 </div>
                             </div>
@@ -265,16 +311,56 @@
                                 </div>
                             </div>
 
-                            <div class="mt-4 flex justify-center">
-                                <div class="inline-flex items-center space-x-1.5 bg-slate-900 text-white text-[11px] font-bold px-4 py-2 rounded-full shadow-md">
-                                    <i class="fa-solid fa-plus text-brand-400"></i>
-                                    <span data-i18n="mock_add_btn">Quick Entry</span>
-                                </div>
+                            <!-- Interactive Quick Entry Buttons inside Mockup -->
+                            <div class="mt-4 grid grid-cols-2 gap-2">
+                                <button type="button" onclick="simulateDemoEntry('income')" class="inline-flex items-center justify-center space-x-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow-sm transition">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>৳ 500</span>
+                                </button>
+                                <button type="button" onclick="simulateDemoEntry('expense')" class="inline-flex items-center justify-center space-x-1 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow-sm transition">
+                                    <i class="fa-solid fa-minus"></i>
+                                    <span>৳ 200</span>
+                                </button>
                             </div>
                         </div>
                     </div>
+                    <p class="mt-3 text-[11px] font-semibold text-slate-500 flex items-center gap-1.5" data-i18n="demo_hint">
+                        <i class="fa-solid fa-hand-pointer text-brand-600"></i> Tap +৳500 or -৳200 inside the phone to test live preview
+                    </p>
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Appreciation Banner -->
+    <section class="bg-white border-t border-slate-200/70 py-8 sm:py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-50 via-indigo-50/80 to-blue-50 border border-brand-200/70 px-6 py-7 sm:px-10 sm:py-8 shadow-[0_12px_32px_-12px_rgba(37,99,235,0.16)]">
+                <div class="absolute -right-12 -top-12 w-44 h-44 bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-44 h-44 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-rose-500/25 shrink-0">
+                            <i class="fa-solid fa-heart animate-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-brand-700 bg-white/90 border border-brand-200/70 px-3 py-0.5 rounded-full mb-1.5" data-i18n="love_banner_tag">Russell Private LTD</span>
+                            <h2 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight" data-i18n="love_banner_title">
+                                Your Love & Support Inspire Us to Build Even Better
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl" data-i18n="love_banner_sub">
+                                Thank you for trusting HishabPro. Every download, share, and feedback motivates our team to keep improving your daily financial experience.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="shareWebsite()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-brand-600 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md transition-all shrink-0">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span data-i18n="love_banner_btn">Share with Friends</span>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -414,8 +500,57 @@
         </div>
     </section>
 
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block bg-white text-brand-700 border border-slate-200 px-3.5 py-1 rounded-full font-bold text-xs uppercase tracking-widest mb-3" data-i18n="faq_tag">Got Questions?</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-3" data-i18n="faq_heading">Frequently Asked Questions</h2>
+                <p class="text-slate-600 text-sm sm:text-base" data-i18n="faq_subheading">Quick answers about HishabPro privacy, offline usage, and updates.</p>
+            </div>
+
+            <div class="space-y-3.5">
+                <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs open:border-brand-300 transition">
+                    <summary class="flex items-center justify-between cursor-pointer font-extrabold text-slate-900 text-sm sm:text-base gap-4">
+                        <span data-i18n="faq_1_q">Does HishabPro require an internet connection?</span>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 group-open:bg-brand-50 group-open:text-brand-600 flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition-transform"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed" data-i18n="faq_1_a">
+                        No. HishabPro is built offline-first. Once installed, you can add, edit, and view all your personal income and expense records without Wi-Fi or mobile data.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs open:border-brand-300 transition">
+                    <summary class="flex items-center justify-between cursor-pointer font-extrabold text-slate-900 text-sm sm:text-base gap-4">
+                        <span data-i18n="faq_2_q">Is my financial data uploaded to any server?</span>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 group-open:bg-brand-50 group-open:text-brand-600 flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition-transform"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed" data-i18n="faq_2_a">
+                        Never. All your records stay locally on your own smartphone. Russell Private LTD does not collect, track, or store any of your personal data.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs open:border-brand-300 transition">
+                    <summary class="flex items-center justify-between cursor-pointer font-extrabold text-slate-900 text-sm sm:text-base gap-4">
+                        <span data-i18n="faq_3_q">How can I verify the APK file before installing?</span>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 group-open:bg-brand-50 group-open:text-brand-600 flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition-transform"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed" data-i18n="faq_3_a">
+                        Always download directly from our official GitHub repository (RussellPrivateLTD/HishabPro). You can also upload or scan the APK on VirusTotal before installing for extra peace of mind.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- About Developer: Russell Private LTD -->
-    <section id="developer" class="py-20 sm:py-24 bg-slate-50 bg-grid-slate border-t border-slate-200/70">
+    <section id="developer" class="py-20 sm:py-24 bg-white bg-grid-slate border-t border-slate-200/70">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-[2.25rem] p-6 sm:p-12 border border-slate-200/90 shadow-[0_15px_40px_-15px_rgba(15,23,42,0.08)]">
                 <div class="flex flex-col md:flex-row items-center gap-8 sm:gap-10">
@@ -455,7 +590,8 @@
             <h2 class="text-2xl sm:text-4xl font-black mb-4" data-i18n="cta_bottom_title">Ready to Simplify Your Daily Calculations?</h2>
             <p class="text-blue-100 text-sm sm:text-base mb-8 max-w-xl mx-auto" data-i18n="cta_bottom_sub">Download HishabPro today directly from our official GitHub release page and experience stress-free tracking.</p>
             
-            <a id="bottomDownloadBtn" href="https://github.com/RussellPrivateLTD/HishabPro/releases/latest" target="_blank" rel="noopener noreferrer" onclick="handleDownloadClick()" class="inline-flex items-center space-x-3 bg-white text-brand-700 hover:bg-blue-50 font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5">
+            <a id="bottomDownloadBtn" href="https://github.com/RussellPrivateLTD/HishabPro/releases/latest" target="_blank" rel="noopener noreferrer" onclick="handleDownloadClick(this)" class="btn-luminous inline-flex items-center space-x-3 bg-white text-brand-700 hover:bg-blue-50 font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-xl ring-2 ring-white/40 transition transform hover:-translate-y-0.5">
+                <span class="light-beam" aria-hidden="true"></span>
                 <i class="fa-brands fa-github text-2xl"></i>
                 <span data-i18n="cta_bottom_btn">Get HishabPro APK from GitHub</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
@@ -479,11 +615,11 @@
     <div id="downloadToast" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
         <div class="bg-slate-900/95 backdrop-blur-md text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-center space-x-3.5 max-w-md ml-auto">
             <div class="w-9 h-9 bg-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-download"></i>
+                <i id="toastIcon" class="fa-solid fa-download"></i>
             </div>
             <div class="text-xs sm:text-sm">
-                <p class="font-bold text-white" data-i18n="toast_title">Opening GitHub Download...</p>
-                <p class="text-slate-300 mt-0.5" data-i18n="toast_desc">Your HishabPro APK download from RussellPrivateLTD/HishabPro is starting.</p>
+                <p id="toastTitleText" class="font-bold text-white" data-i18n="toast_title">Opening GitHub Download...</p>
+                <p id="toastDescText" class="text-slate-300 mt-0.5" data-i18n="toast_desc">Your HishabPro APK download from RussellPrivateLTD/HishabPro is starting.</p>
             </div>
         </div>
     </div>
@@ -515,12 +651,40 @@
             }
         });
 
+        // Interactive Phone Demo Logic
+        let demoState = { income: 35000, expense: 10150 };
+        function updateDemoDisplay() {
+            const balance = demoState.income - demoState.expense;
+            const balEl = document.getElementById('demoBalance');
+            const incEl = document.getElementById('demoIncome');
+            const expEl = document.getElementById('demoExpense');
+            if (balEl) balEl.textContent = `৳ ${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            if (incEl) incEl.textContent = `+ ৳ ${demoState.income.toLocaleString('en-US')}`;
+            if (expEl) expEl.textContent = `- ৳ ${demoState.expense.toLocaleString('en-US')}`;
+        }
+
+        function simulateDemoEntry(type) {
+            if (type === 'income') {
+                demoState.income += 500;
+            } else if (type === 'expense') {
+                demoState.expense += 200;
+            }
+            updateDemoDisplay();
+        }
+
+        function resetDemoPhone() {
+            demoState = { income: 35000, expense: 10150 };
+            updateDemoDisplay();
+        }
+
         const translations = {
             en: {
                 nav_features: "Features",
                 nav_guide: "How to Use",
                 nav_privacy: "Privacy",
+                nav_faq: "FAQ",
                 nav_dev: "Developer",
+                btn_share: "Share",
                 hero_badge: "Personal Income & Expense Manager",
                 hero_title: 'Personal Income & Expense Tracking with <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600">HishabPro</span>',
                 hero_subtitle: "Created by Russell Private LTD for effortless personal income and expense management—helping you organize daily budgets, track spending, and maintain complete financial clarity offline.",
@@ -540,14 +704,18 @@
                 mock_recent: "Recent Daily Entries",
                 mock_item_1: "Monthly Salary",
                 mock_item_2: "Daily Groceries",
-                mock_add_btn: "Quick Entry",
+                demo_hint: '<i class="fa-solid fa-hand-pointer text-brand-600"></i> Tap +৳500 or -৳200 inside the phone to test live preview',
+                love_banner_tag: "Russell Private LTD",
+                love_banner_title: "Your Love & Support Inspire Us to Build Even Better",
+                love_banner_sub: "Thank you for trusting HishabPro. Every download, share, and feedback motivates our team to keep improving your daily financial experience.",
+                love_banner_btn: "Share with Friends",
                 feat_tag: "Personal Finance Made Simple",
                 feat_heading: "Why HishabPro Makes Life Easier",
                 feat_subheading: "Purpose-built for personal income and expense management—helping individuals, students, and households stay financially organized every day.",
                 feat_1_title: "Personal Income & Expense Tracking",
                 feat_1_desc: "Say goodbye to messy notebooks. Log your personal earnings, daily spending, and budget entries in seconds with a clean, distraction-free interface.",
                 feat_2_title: "Instant Clarity & Peace of Mind",
-                feat_2_desc: "Know exactly where your money goes. Automatic calculations eliminate manual errors and bring clarity to your personal monthly budget.",
+                feat_2_desc: "Know exactly where your money goes. Automatic calculations eliminate manual errors and bring clarity to your personal monthly budget.</p>",
                 feat_3_title: "Simple & Accessible for Everyone",
                 feat_3_desc: "No complex accounting jargon. Designed specifically for everyday personal money management so anyone can start organizing finances in minutes.",
                 guide_tag: "Step-by-Step Guide",
@@ -572,6 +740,15 @@
                 vt_btn: "Check on VirusTotal",
                 priv_card_title: "100% Offline",
                 priv_card_sub: "Zero Data Collection",
+                faq_tag: "Got Questions?",
+                faq_heading: "Frequently Asked Questions",
+                faq_subheading: "Quick answers about HishabPro privacy, offline usage, and updates.",
+                faq_1_q: "Does HishabPro require an internet connection?",
+                faq_1_a: "No. HishabPro is built offline-first. Once installed, you can add, edit, and view all your personal income and expense records without Wi-Fi or mobile data.",
+                faq_2_q: "Is my financial data uploaded to any server?",
+                faq_2_a: "Never. All your records stay locally on your own smartphone. Russell Private LTD does not collect, track, or store any of your personal data.",
+                faq_3_q: "How can I verify the APK file before installing?",
+                faq_3_a: "Always download directly from our official GitHub repository (RussellPrivateLTD/HishabPro). You can also upload or scan the APK on VirusTotal before installing for extra peace of mind.",
                 dev_tag: "About The Developer",
                 dev_bio: "Russell Private LTD is a forward-thinking software development initiative dedicated to building practical, user-friendly, and reliable digital tools. Our core philosophy is to solve real-world everyday problems through clean technology—making modern digital lifestyles simpler and more accessible for everyone.",
                 dev_github_btn: "GitHub Profile",
@@ -582,13 +759,17 @@
                 footer_rights: "All rights reserved.",
                 footer_note: "HishabPro — Built with care to make your lifestyle easier.",
                 toast_title: "Opening GitHub Download...",
-                toast_desc: "Your HishabPro APK download from RussellPrivateLTD/HishabPro is starting."
+                toast_desc: "Your HishabPro APK download from RussellPrivateLTD/HishabPro is starting.",
+                share_toast_title: "Link Copied!",
+                share_toast_desc: "HishabPro official link is ready to share with friends."
             },
             bn: {
                 nav_features: "বৈশিষ্ট্যসমূহ",
                 nav_guide: "ব্যবহারবিধি",
                 nav_privacy: "প্রাইভেসি",
+                nav_faq: "প্রশ্নোত্তর",
                 nav_dev: "ডেভেলপার",
+                btn_share: "শেয়ার",
                 hero_badge: "ব্যক্তিগত আয় ও ব্যয় ব্যবস্থাপনার অ্যাপ",
                 hero_title: 'ব্যক্তিগত আয় ও ব্যয় ট্র্যাকিং <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600">HishabPro</span>-এর সাথে',
                 hero_subtitle: "Russell Private LTD কর্তৃক তৈরি এই অ্যাপটি মূলত আপনার ব্যক্তিগত আয় ও ব্যয় ব্যবস্থাপনার (Personal Income & Expense Management) জন্য ডিজাইন করা হয়েছে—যাতে আপনি সহজেই প্রতিদিনের বাজেট ও খরচ নির্ভুলভাবে এবং অফলাইনে পরিচালনা করতে পারেন।",
@@ -608,7 +789,11 @@
                 mock_recent: "সাম্প্রতিক দৈনিক হিসাব",
                 mock_item_1: "মাসিক বেতন",
                 mock_item_2: "দৈনন্দিন বাজার",
-                mock_add_btn: "নতুন হিসাব",
+                demo_hint: '<i class="fa-solid fa-hand-pointer text-brand-600"></i> লাইভ প্রিভিউ দেখতে ফোনের ভেতরে +৳৫০০ বা -৳২০০ চাপুন',
+                love_banner_tag: "Russell Private LTD",
+                love_banner_title: "আপনাদের ভালোবাসা ও সমর্থন আমাদের আরও উৎসাহিত করবে",
+                love_banner_sub: "HishabPro-এর ওপর আস্থা রাখার জন্য আন্তরিক ধন্যবাদ। আপনাদের প্রতিটি ডাউনলোড, শেয়ার ও মতামত আমাদের আরও ভালো কিছু উপহার দিতে অনুপ্রাণিত করে।",
+                love_banner_btn: "বন্ধুদের সাথে শেয়ার করুন",
                 feat_tag: "সহজ ব্যক্তিগত অর্থ ব্যবস্থাপনা",
                 feat_heading: "কেন HishabPro আপনার জীবনযাত্রা সহজ করবে?",
                 feat_subheading: "ব্যক্তিগত আয় ও ব্যয় পরিচালনার জন্য বিশেষভাবে তৈরি—যা সাধারণ মানুষ, শিক্ষার্থী এবং পরিবারের প্রতিদিনের আর্থিক হিসাব সুশৃঙ্খল রাখে।",
@@ -640,6 +825,15 @@
                 vt_btn: "VirusTotal-এ চেক করুন",
                 priv_card_title: "১০০% অফলাইন",
                 priv_card_sub: "কোনো তথ্য সংগ্রহ করে না",
+                faq_tag: "সাধারণ জিজ্ঞাসা",
+                faq_heading: "সচরাচর জিজ্ঞাসিত প্রশ্নাবলী",
+                faq_subheading: "HishabPro-এর অফলাইন সুবিধা, প্রাইভেসি এবং নিরাপত্তা সম্পর্কে কিছু সাধারণ উত্তর।",
+                faq_1_q: "HishabPro ব্যবহার করতে কি ইন্টারনেট সংযোগ লাগে?",
+                faq_1_a: "না। HishabPro সম্পূর্ণ অফলাইনে চলার জন্য তৈরি। একবার ইনস্টল করার পর কোনো ওয়াই-ফাই বা মোবাইল ডাটা ছাড়াই আপনি প্রতিদিনের আয়-ব্যয়ের হিসাব রাখতে পারবেন।",
+                faq_2_q: "আমার হিসাবের তথ্য কি কোনো সার্ভারে জমা হয়?",
+                faq_2_a: "কখনোই না। আপনার সমস্ত তথ্য শুধুমাত্র আপনার নিজের ফোনের স্টোরেজেই সংরক্ষিত থাকে। Russell Private LTD কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না।",
+                faq_3_q: "ইনস্টল করার আগে APK ফাইলটি কীভাবে যাচাই করব?",
+                faq_3_a: "সবসময় আমাদের অফিশিয়াল GitHub রিপোজিটরি (RussellPrivateLTD/HishabPro) থেকে ডাউনলোড করুন। অতিরিক্ত নিশ্চয়তার জন্য ইনস্টল করার আগে VirusTotal-এ ফাইলটি স্ক্যান করে নিতে পারেন।",
                 dev_tag: "ডেভেলপার পরিচিতি",
                 dev_bio: "Russell Private LTD একটি আধুনিক সফটওয়্যার ডেভেলপমেন্ট প্রতিষ্ঠান, যা মানুষের বাস্তব জীবনের সমস্যা সমাধানের জন্য সহজ, কার্যকর এবং বিশ্বস্ত ডিজিটাল টুল তৈরি করে। আমাদের মূল লক্ষ্য হলো প্রযুক্তির সঠিক ব্যবহারের মাধ্যমে সবার দৈনন্দিন জীবনযাত্রাকে আরও সহজ ও সুন্দর করে তোলা।",
                 dev_github_btn: "GitHub প্রোফাইল",
@@ -650,13 +844,17 @@
                 footer_rights: "সর্বস্বত্ব সংরক্ষিত।",
                 footer_note: "HishabPro — আপনার জীবনযাত্রা সহজ করার লক্ষ্যে নির্মিত।",
                 toast_title: "GitHub ডাউনলোড চালু হচ্ছে...",
-                toast_desc: "RussellPrivateLTD/HishabPro থেকে আপনার APK ডাউনলোড শুরু হচ্ছে।"
+                toast_desc: "RussellPrivateLTD/HishabPro থেকে আপনার APK ডাউনলোড শুরু হচ্ছে।",
+                share_toast_title: "লিংক কপি হয়েছে!",
+                share_toast_desc: "HishabPro-এর অফিশিয়াল লিংক বন্ধুদের সাথে শেয়ার করার জন্য কপি করা হয়েছে।"
             },
             hi: {
                 nav_features: "विशेषताएं",
                 nav_guide: "उपयोग कैसे करें",
                 nav_privacy: "प्राइवेसी",
+                nav_faq: "सवाल-जवाब",
                 nav_dev: "डेवलपर",
+                btn_share: "शेयर",
                 hero_badge: "व्यक्तिगत आय और खर्च प्रबंधन ऐप",
                 hero_title: '<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600">HishabPro</span> के साथ व्यक्तिगत आय और खर्च ट्रैकिंग',
                 hero_subtitle: "Russell Private LTD द्वारा निर्मित यह ऐप विशेष रूप से व्यक्तिगत आय और खर्च प्रबंधन (Personal Income & Expense Management) के लिए डिज़ाइन किया गया है—ताकि आप बिना इंटरनेट के अपने दैनिक बजट और खर्चों का सटीक हिसाब रख सकें।",
@@ -676,7 +874,11 @@
                 mock_recent: "हालिया दैनिक प्रविष्टियाँ",
                 mock_item_1: "मासिक वेतन",
                 mock_item_2: "दैनिक किराना",
-                mock_add_btn: "नया हिसाब",
+                demo_hint: '<i class="fa-solid fa-hand-pointer text-brand-600"></i> लाइव प्रीव्यू देखने के लिए फोन के अंदर +৳500 या -৳200 दबाएं',
+                love_banner_tag: "Russell Private LTD",
+                love_banner_title: "आपका प्यार और समर्थन हमें और बेहतर बनाने के लिए प्रेरित करता है",
+                love_banner_sub: "HishabPro पर भरोसा करने के लिए धन्यवाद। आपका हर डाउनलोड, शेयर और सुझाव हमारी टीम को और भी बेहतरीन अनुभव देने के लिए उत्साहित करता है।",
+                love_banner_btn: "दोस्तों के साथ शेयर करें",
                 feat_tag: "सरल व्यक्तिगत वित्त प्रबंधन",
                 feat_heading: "HishabPro जीवन को आसान कैसे बनाता है",
                 feat_subheading: "व्यक्तिगत आय और खर्च प्रबंधन के लिए निर्मित—जो व्यक्तियों, छात्रों और परिवारों को रोजमर्रा के बजट को व्यवस्थित रखने में मदद करता है।",
@@ -708,6 +910,15 @@
                 vt_btn: "VirusTotal पर जांचें",
                 priv_card_title: "100% ऑफलाइन",
                 priv_card_sub: "कोई डेटा संग्रह नहीं",
+                faq_tag: "सवाल-जवाब",
+                faq_heading: "अक्सर पूछे जाने वाले प्रश्न",
+                faq_subheading: "HishabPro की प्राइवेसी, ऑफलाइन उपयोग और सुरक्षा से जुड़े त्वरित उत्तर।",
+                faq_1_q: "क्या HishabPro को चलाने के लिए इंटरनेट की आवश्यकता है?",
+                faq_1_a: "नहीं। HishabPro पूरी तरह ऑफलाइन काम करने के लिए बनाया गया है। इंस्टॉल करने के बाद आप बिना इंटरनेट के अपने दैनिक खर्च और आय का हिसाब रख सकते हैं।",
+                faq_2_q: "क्या मेरा वित्तीय डेटा किसी सर्वर पर अपलोड होता है?",
+                faq_2_a: "कभी नहीं। आपका सारा रिकॉर्ड केवल आपके अपने स्मार्टफोन में सुरक्षित रहता है। Russell Private LTD कोई व्यक्तिगत डेटा एकत्र नहीं करता।",
+                faq_3_q: "इंस्टॉल करने से पहले मैं APK फ़ाइल की जांच कैसे कर सकता हूँ?",
+                faq_3_a: "हमेशा हमारी आधिकारिक GitHub रिपॉजिटरी (RussellPrivateLTD/HishabPro) से ही डाउनलोड करें। अतिरिक्त सुरक्षा के लिए आप इंस्टॉल करने से पहले VirusTotal पर फ़ाइल स्कैन कर सकते हैं।",
                 dev_tag: "डेवलपर के बारे में",
                 dev_bio: "Russell Private LTD एक आधुनिक सॉफ्टवेयर डेवलपमेंट पहल है, जो व्यावहारिक, उपयोगकर्ता के अनुकूल और विश्वसनीय डिजिटल टूल बनाने के लिए समर्पित है। हमारा मुख्य सिद्धांत स्वच्छ तकनीक के माध्यम से रोजमर्रा की समस्याओं को हल करना और आधुनिक जीवनशैली को सभी के लिए सरल बनाना है।",
                 dev_github_btn: "GitHub प्रोफ़ाइल",
@@ -718,13 +929,18 @@
                 footer_rights: "सर्वाधिकार सुरक्षित।",
                 footer_note: "HishabPro — आपकी जीवनशैली को आसान बनाने के लिए निर्मित।",
                 toast_title: "GitHub डाउनलोड शुरू हो रहा है...",
-                toast_desc: "RussellPrivateLTD/HishabPro से आपका APK डाउनलोड प्रारंभ हो रहा है।"
+                toast_desc: "RussellPrivateLTD/HishabPro से आपका APK डाउनलोड प्रारंभ हो रहा है।",
+                share_toast_title: "लिंक कॉपी हो गया!",
+                share_toast_desc: "दोस्तों के साथ शेयर करने के लिए HishabPro का आधिकारिक लिंक कॉपी कर लिया गया है।"
             }
         };
+
+        let currentLanguage = 'en';
 
         function changeLanguage(lang) {
             try {
                 const selectedLang = (lang && translations[lang]) ? lang : 'en';
+                currentLanguage = selectedLang;
                 const langDict = translations[selectedLang];
                 const elements = document.querySelectorAll('[data-i18n]');
                 elements.forEach(el => {
@@ -737,11 +953,6 @@
                 const selector = document.getElementById('languageSelector');
                 if (selector && selector.value !== selectedLang) {
                     selector.value = selectedLang;
-                }
-                try {
-                    localStorage.setItem('hishabpro_lang', selectedLang);
-                } catch (storageErr) {
-                    // Ignore storage restrictions
                 }
             } catch (err) {
                 console.error('Language switch error:', err);
@@ -779,24 +990,66 @@
         }
 
         let toastTimeout;
-        function handleDownloadClick() {
+        function showToastMessage(title, desc, iconClass) {
             try {
                 const toast = document.getElementById('downloadToast');
+                const titleEl = document.getElementById('toastTitleText');
+                const descEl = document.getElementById('toastDescText');
+                const iconEl = document.getElementById('toastIcon');
                 if (!toast) return;
+
+                if (titleEl) titleEl.textContent = title;
+                if (descEl) descEl.textContent = desc;
+                if (iconEl && iconClass) iconEl.className = iconClass;
+
                 clearTimeout(toastTimeout);
                 toast.classList.remove('hidden');
                 requestAnimationFrame(() => {
                     toast.classList.remove('translate-y-4', 'opacity-0');
                 });
-
                 toastTimeout = setTimeout(() => {
                     toast.classList.add('translate-y-4', 'opacity-0');
-                    setTimeout(() => {
-                        toast.classList.add('hidden');
-                    }, 300);
-                }, 4500);
+                    setTimeout(() => toast.classList.add('hidden'), 300);
+                }, 3800);
             } catch (err) {
                 console.error('Toast notification error:', err);
+            }
+        }
+
+        function triggerButtonGlow(btn) {
+            if (!btn) return;
+            btn.classList.remove('is-glowing');
+            void btn.offsetWidth;
+            btn.classList.add('is-glowing');
+            setTimeout(() => {
+                btn.classList.remove('is-glowing');
+            }, 900);
+        }
+
+        function handleDownloadClick(btn) {
+            triggerButtonGlow(btn);
+            const dict = translations[currentLanguage] || translations.en;
+            showToastMessage(dict.toast_title, dict.toast_desc, 'fa-solid fa-download');
+        }
+
+        function shareWebsite() {
+            const shareUrl = window.location.href;
+            const dict = translations[currentLanguage] || translations.en;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'HishabPro — Personal Income & Expense Manager',
+                    text: 'Check out HishabPro by Russell Private LTD — offline personal income & expense manager.',
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = shareUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToastMessage(dict.share_toast_title, dict.share_toast_desc, 'fa-solid fa-check');
             }
         }
 
@@ -811,13 +1064,7 @@
 
             if (!isPageInitialized) {
                 isPageInitialized = true;
-                let savedLang = 'en';
-                try {
-                    savedLang = localStorage.getItem('hishabpro_lang') || 'en';
-                } catch (storageErr) {
-                    savedLang = 'en';
-                }
-                changeLanguage(savedLang);
+                changeLanguage('en');
                 resolveLatestGitHubApk();
             } else if (selector) {
                 changeLanguage(selector.value);
