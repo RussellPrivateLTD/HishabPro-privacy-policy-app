@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -58,11 +58,6 @@
         }
     </script>
     <style>
-        .bg-grid-slate {
-            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
         details > summary {
             list-style: none;
         }
@@ -155,16 +150,16 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-slate-100/80 via-white to-slate-50 bg-grid-slate pt-8 pb-16 lg:pt-20 lg:pb-28">
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-28 -right-24 w-[28rem] h-[28rem] bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 pt-8 pb-16 lg:pt-20 lg:pb-28">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-28 -right-24 w-[28rem] h-[28rem] bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
                 
                 <!-- Left Column -->
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center space-x-2.5 bg-white/95 border border-slate-200/90 rounded-full px-4 py-1.5 mb-5 shadow-sm">
+                    <div class="inline-flex items-center space-x-2.5 bg-white border border-slate-200/90 rounded-full px-4 py-1.5 mb-5 shadow-2xs">
                         <span class="relative flex h-2.5 w-2.5">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-600"></span>
@@ -177,7 +172,7 @@
                     </h1>
                     
                     <p class="text-sm sm:text-lg text-slate-600 mb-7 leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="hero_subtitle">
-                        Created by Russell Private LTD for effortless personal income and expense management—helping you organize daily budgets, track spending, and maintain complete financial clarity offline.
+                        Created and wholly owned by Russell Private LTD for effortless personal income and expense management—featuring offline tracking, JSON data backup, and upcoming release on Google Play Store.
                     </p>
 
                     <!-- Primary Action Buttons -->
@@ -188,16 +183,16 @@
                                 <i class="fa-brands fa-android text-2xl text-emerald-300"></i>
                             </div>
                             <div class="text-left">
-                                <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-100" data-i18n="btn_download_sub">Direct from GitHub</div>
-                                <div data-i18n="btn_download_main">Download APK Now</div>
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-100" data-i18n="btn_download_sub">Official Release Build</div>
+                                <div data-i18n="btn_download_main">Download Official APK</div>
                             </div>
                             <i class="fa-solid fa-arrow-down ml-2 group-hover:translate-y-0.5 transition-transform"></i>
                         </a>
 
-                        <a href="https://github.com/RussellPrivateLTD/HishabPro" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex items-center justify-center space-x-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 hover:border-slate-300 font-bold text-base px-6 py-4 rounded-2xl shadow-sm transition-all">
-                            <i class="fa-brands fa-github text-xl text-slate-900"></i>
-                            <span data-i18n="btn_github">View Repository</span>
-                        </a>
+                        <div class="w-full sm:w-auto flex items-center justify-center space-x-2.5 bg-white text-slate-800 border border-slate-200/90 font-bold text-sm sm:text-base px-5 py-4 rounded-2xl shadow-2xs">
+                            <i class="fa-brands fa-google-play text-lg text-emerald-600"></i>
+                            <span data-i18n="btn_playstore">Coming Soon on Google Play</span>
+                        </div>
                     </div>
 
                     <!-- Trust Badges -->
@@ -210,15 +205,15 @@
                         </div>
                         <div class="flex items-center space-x-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80">
                             <div class="w-5 h-5 rounded-full bg-blue-100 text-brand-600 flex items-center justify-center text-[11px]">
-                                <i class="fa-solid fa-wifi"></i>
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
                             </div>
-                            <span data-i18n="trust_2">Works Offline</span>
+                            <span data-i18n="trust_2">JSON Backup & Restore</span>
                         </div>
                         <div class="flex items-center space-x-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80">
                             <div class="w-5 h-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-[11px]">
-                                <i class="fa-solid fa-bolt"></i>
+                                <i class="fa-solid fa-copyright"></i>
                             </div>
-                            <span data-i18n="trust_3">Fast & Lightweight</span>
+                            <span data-i18n="trust_3">Proprietary Software</span>
                         </div>
                     </div>
 
@@ -385,25 +380,25 @@
 
                 <div class="group bg-slate-50/70 hover:bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-emerald-300 shadow-2xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                     <div class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-md shadow-emerald-600/20">
-                        <i class="fa-solid fa-chart-pie"></i>
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
-                    <h3 class="text-xl font-extrabold text-slate-900 mb-3" data-i18n="feat_2_title">Instant Clarity & Peace of Mind</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="feat_2_desc">Know exactly where your money goes. Automatic calculations eliminate manual errors and bring clarity to your personal monthly budget.</p>
+                    <h3 class="text-xl font-extrabold text-slate-900 mb-3" data-i18n="feat_2_title">Smart JSON Backup & Restore</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="feat_2_desc">Never lose your financial records. Easily export JSON backups to phone storage or Google Drive, and restore or merge previous records without duplicates.</p>
                 </div>
 
                 <div class="group bg-slate-50/70 hover:bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-indigo-300 shadow-2xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                     <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-violet-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-md shadow-indigo-600/20">
-                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <i class="fa-solid fa-key"></i>
                     </div>
-                    <h3 class="text-xl font-extrabold text-slate-900 mb-3" data-i18n="feat_3_title">Simple & Accessible for Everyone</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="feat_3_desc">No complex accounting jargon. Designed specifically for everyday personal money management so anyone can start organizing finances in minutes.</p>
+                    <h3 class="text-xl font-extrabold text-slate-900 mb-3" data-i18n="feat_3_title">4-Digit App PIN Protection</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="feat_3_desc">Keep your personal ledger private on your phone with an optional 4-digit security PIN lock and instant lock controls.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- How to Use Section -->
-    <section id="how-to-use" class="py-20 sm:py-24 bg-slate-50 bg-grid-slate border-t border-slate-200/70">
+    <section id="how-to-use" class="py-20 sm:py-24 bg-slate-50 border-t border-slate-200/70">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="inline-block bg-white text-brand-700 border border-slate-200 px-3.5 py-1 rounded-full font-bold text-xs uppercase tracking-widest mb-3 shadow-2xs" data-i18n="guide_tag">Step-by-Step Guide</span>
@@ -414,8 +409,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-2xs border border-slate-200/90 hover:border-brand-300 hover:shadow-lg transition-all duration-300">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white font-extrabold text-base flex items-center justify-center mb-5 shadow-md shadow-brand-600/20">01</div>
-                    <h4 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="step_1_title">Download APK</h4>
-                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="step_1_desc">Click the "Download APK Now" button on this page to fetch the official file directly from GitHub.</p>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="step_1_title">Download Official APK</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="step_1_desc">Click the "Download Official APK" button on this page to get the official release build (also launching soon on Google Play Store).</p>
                 </div>
 
                 <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-2xs border border-slate-200/90 hover:border-brand-300 hover:shadow-lg transition-all duration-300">
@@ -426,8 +421,8 @@
 
                 <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-2xs border border-slate-200/90 hover:border-brand-300 hover:shadow-lg transition-all duration-300">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white font-extrabold text-base flex items-center justify-center mb-5 shadow-md shadow-brand-600/20">03</div>
-                    <h4 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="step_3_title">Add Your Entries</h4>
-                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="step_3_desc">Launch HishabPro, tap the add button, and enter your daily income, expenses, or budget records.</p>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-2" data-i18n="step_3_title">Add Entries & Backup</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="step_3_desc">Launch HishabPro, log your daily income and expenses, and export JSON backups anytime to keep your records safe.</p>
                 </div>
 
                 <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-2xs border border-slate-200/90 hover:border-brand-300 hover:shadow-lg transition-all duration-300">
@@ -536,13 +531,13 @@
 
                 <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs open:border-brand-300 transition">
                     <summary class="flex items-center justify-between cursor-pointer font-extrabold text-slate-900 text-sm sm:text-base gap-4">
-                        <span data-i18n="faq_3_q">How can I verify the APK file before installing?</span>
+                        <span data-i18n="faq_3_q">How can I backup my data or verify the APK file?</span>
                         <span class="w-8 h-8 rounded-full bg-slate-100 group-open:bg-brand-50 group-open:text-brand-600 flex items-center justify-center shrink-0 transition">
                             <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition-transform"></i>
                         </span>
                     </summary>
                     <p class="mt-3 text-slate-600 text-sm leading-relaxed" data-i18n="faq_3_a">
-                        Always download directly from our official GitHub repository (RussellPrivateLTD/HishabPro). You can also upload or scan the APK on VirusTotal before installing for extra peace of mind.
+                        Inside HishabPro Settings, you can export your records as a JSON backup file to your phone storage or Google Drive and restore them anytime without duplicates. Before installing the APK, you can also scan it on VirusTotal for extra peace of mind.
                     </p>
                 </details>
             </div>
@@ -550,29 +545,33 @@
     </section>
 
     <!-- About Developer: Russell Private LTD -->
-    <section id="developer" class="py-20 sm:py-24 bg-white bg-grid-slate border-t border-slate-200/70">
+    <section id="developer" class="py-20 sm:py-24 bg-white border-t border-slate-200/70">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-[2.25rem] p-6 sm:p-12 border border-slate-200/90 shadow-[0_15px_40px_-15px_rgba(15,23,42,0.08)]">
                 <div class="flex flex-col md:flex-row items-center gap-8 sm:gap-10">
                     <div class="flex-shrink-0">
                         <div class="w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-tr from-slate-900 via-brand-700 to-indigo-600 rounded-3xl flex flex-col items-center justify-center text-white shadow-xl shadow-brand-600/20 ring-4 ring-slate-100">
                             <span class="text-3xl sm:text-4xl font-black tracking-tighter">RPL</span>
-                            <span class="text-[10px] uppercase tracking-widest opacity-85 mt-1 font-bold">Developer</span>
+                            <span class="text-[10px] uppercase tracking-widest opacity-85 mt-1 font-bold">Proprietary</span>
                         </div>
                     </div>
 
                     <div class="text-center md:text-left flex-1">
-                        <div class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-1" data-i18n="dev_tag">About The Developer</div>
+                        <div class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-1" data-i18n="dev_tag">Sole Owner & Developer</div>
                         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">Russell Private LTD</h2>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6" data-i18n="dev_bio">
-                            Russell Private LTD is a forward-thinking software development initiative dedicated to building practical, user-friendly, and reliable digital tools. Our core philosophy is to solve real-world everyday problems through clean technology—making modern digital lifestyles simpler and more accessible for everyone.
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4" data-i18n="dev_bio">
+                            HishabPro is the exclusive, proprietary intellectual property of Russell Private LTD. We are dedicated to building practical, user-friendly, and reliable mobile software solutions—with HishabPro scheduled for upcoming publication on the Google Play Store.
                         </p>
+                        <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-bold px-3.5 py-2 rounded-xl mb-6" data-i18n="dev_license_note">
+                            <i class="fa-solid fa-lock text-amber-600"></i>
+                            <span>Closed-Source Proprietary Software — All rights and source code belong exclusively to Russell Private LTD.</span>
+                        </div>
 
                         <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
-                            <a href="https://github.com/RussellPrivateLTD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-sm transition">
-                                <i class="fa-brands fa-github text-base"></i>
-                                <span data-i18n="dev_github_btn">GitHub Profile</span>
-                            </a>
+                            <div class="inline-flex items-center space-x-2 bg-slate-900 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-sm">
+                                <i class="fa-brands fa-google-play text-emerald-400 text-base"></i>
+                                <span data-i18n="dev_play_btn">Google Play Store (Coming Soon)</span>
+                            </div>
                             <a href="https://github.com/RussellPrivateLTD/HishabPro/issues" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold px-5 py-3 rounded-xl transition">
                                 <i class="fa-solid fa-headset text-brand-600"></i>
                                 <span data-i18n="dev_support_btn">Support & Feedback</span>
@@ -588,12 +587,12 @@
     <section class="py-16 bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-700 text-white text-center relative overflow-hidden">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
             <h2 class="text-2xl sm:text-4xl font-black mb-4" data-i18n="cta_bottom_title">Ready to Simplify Your Daily Calculations?</h2>
-            <p class="text-blue-100 text-sm sm:text-base mb-8 max-w-xl mx-auto" data-i18n="cta_bottom_sub">Download HishabPro today directly from our official GitHub release page and experience stress-free tracking.</p>
+            <p class="text-blue-100 text-sm sm:text-base mb-8 max-w-xl mx-auto" data-i18n="cta_bottom_sub">Download the official HishabPro APK today and experience offline tracking with smart JSON backup.</p>
             
             <a id="bottomDownloadBtn" href="https://github.com/RussellPrivateLTD/HishabPro/releases/latest" target="_blank" rel="noopener noreferrer" onclick="handleDownloadClick(this)" class="btn-luminous inline-flex items-center space-x-3 bg-white text-brand-700 hover:bg-blue-50 font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-xl ring-2 ring-white/40 transition transform hover:-translate-y-0.5">
                 <span class="light-beam" aria-hidden="true"></span>
-                <i class="fa-brands fa-github text-2xl"></i>
-                <span data-i18n="cta_bottom_btn">Get HishabPro APK from GitHub</span>
+                <i class="fa-brands fa-android text-2xl text-emerald-600"></i>
+                <span data-i18n="cta_bottom_btn">Download Official HishabPro APK</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
             </a>
         </div>
@@ -606,8 +605,8 @@
                 <i class="fa-solid fa-calculator text-brand-500"></i>
                 <span>HishabPro</span>
             </div>
-            <p class="mb-1.5 text-slate-300 font-medium">&copy; <span id="year"></span> Russell Private LTD. <span data-i18n="footer_rights">All rights reserved.</span></p>
-            <p class="text-slate-500" data-i18n="footer_note">HishabPro — Built with care to make your lifestyle easier.</p>
+            <p class="mb-1.5 text-slate-300 font-medium">&copy; <span id="year"></span> Russell Private LTD. <span data-i18n="footer_rights">All rights reserved. Proprietary & Closed-Source Software.</span></p>
+            <p class="text-slate-500" data-i18n="footer_note">HishabPro — Exclusively owned by Russell Private LTD. Publishing soon on Google Play Store.</p>
         </div>
     </footer>
 
@@ -687,13 +686,13 @@
                 btn_share: "Share",
                 hero_badge: "Personal Income & Expense Manager",
                 hero_title: 'Personal Income & Expense Tracking with <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600">HishabPro</span>',
-                hero_subtitle: "Created by Russell Private LTD for effortless personal income and expense management—helping you organize daily budgets, track spending, and maintain complete financial clarity offline.",
-                btn_download_sub: "Direct from GitHub",
-                btn_download_main: "Download APK Now",
-                btn_github: "View Repository",
+                hero_subtitle: "Created and wholly owned by Russell Private LTD for effortless personal income and expense management—featuring offline tracking, JSON data backup, and upcoming release on Google Play Store.",
+                btn_download_sub: "Official Release Build",
+                btn_download_main: "Download Official APK",
+                btn_playstore: "Coming Soon on Google Play",
                 trust_1: "Privacy-Focused & Offline-First",
-                trust_2: "Works Offline",
-                trust_3: "Fast & Lightweight",
+                trust_2: "JSON Backup & Restore",
+                trust_3: "Proprietary Software",
                 quick_priv_title: "Privacy Policy & VirusTotal Check",
                 quick_priv_desc: "Runs 100% offline & collects zero personal data. Scan any app or HishabPro APK on VirusTotal before installing if you have any doubt.",
                 quick_priv_link: "Privacy Policy",
@@ -714,19 +713,19 @@
                 feat_subheading: "Purpose-built for personal income and expense management—helping individuals, students, and households stay financially organized every day.",
                 feat_1_title: "Personal Income & Expense Tracking",
                 feat_1_desc: "Say goodbye to messy notebooks. Log your personal earnings, daily spending, and budget entries in seconds with a clean, distraction-free interface.",
-                feat_2_title: "Instant Clarity & Peace of Mind",
-                feat_2_desc: "Know exactly where your money goes. Automatic calculations eliminate manual errors and bring clarity to your personal monthly budget.</p>",
-                feat_3_title: "Simple & Accessible for Everyone",
-                feat_3_desc: "No complex accounting jargon. Designed specifically for everyday personal money management so anyone can start organizing finances in minutes.",
+                feat_2_title: "Smart JSON Backup & Restore",
+                feat_2_desc: "Never lose your financial records. Easily export JSON backups to phone storage or Google Drive, and restore or merge previous records without duplicates.",
+                feat_3_title: "4-Digit App PIN Protection",
+                feat_3_desc: "Keep your personal ledger private on your phone with an optional 4-digit security PIN lock and instant lock controls.",
                 guide_tag: "Step-by-Step Guide",
                 guide_heading: "How to Download & Use HishabPro",
                 guide_subheading: "Follow these simple 4 steps to get started on your Android device.",
-                step_1_title: "Download APK",
-                step_1_desc: 'Click the "Download APK Now" button on this page to fetch the official file directly from GitHub.',
+                step_1_title: "Download Official APK",
+                step_1_desc: 'Click the "Download Official APK" button on this page to get the official release build (also launching soon on Google Play Store).',
                 step_2_title: "Allow Installation",
                 step_2_desc: 'Open the downloaded file. If prompted by Android, enable "Install from Unknown Sources" in your browser settings.',
-                step_3_title: "Add Your Entries",
-                step_3_desc: "Launch HishabPro, tap the add button, and record your personal income, daily expenses, or budget notes.",
+                step_3_title: "Add Entries & Backup",
+                step_3_desc: "Launch HishabPro, log your daily income and expenses, and export JSON backups anytime to keep your records safe.",
                 step_4_title: "Track & Relax",
                 step_4_desc: "View automatic summaries anytime and keep your personal finances completely organized without internet.",
                 priv_badge: "Privacy-Focused & Offline-First",
@@ -747,19 +746,20 @@
                 faq_1_a: "No. HishabPro is built offline-first. Once installed, you can add, edit, and view all your personal income and expense records without Wi-Fi or mobile data.",
                 faq_2_q: "Is my financial data uploaded to any server?",
                 faq_2_a: "Never. All your records stay locally on your own smartphone. Russell Private LTD does not collect, track, or store any of your personal data.",
-                faq_3_q: "How can I verify the APK file before installing?",
-                faq_3_a: "Always download directly from our official GitHub repository (RussellPrivateLTD/HishabPro). You can also upload or scan the APK on VirusTotal before installing for extra peace of mind.",
-                dev_tag: "About The Developer",
-                dev_bio: "Russell Private LTD is a forward-thinking software development initiative dedicated to building practical, user-friendly, and reliable digital tools. Our core philosophy is to solve real-world everyday problems through clean technology—making modern digital lifestyles simpler and more accessible for everyone.",
-                dev_github_btn: "GitHub Profile",
+                faq_3_q: "How can I backup my data or verify the APK file?",
+                faq_3_a: "Inside HishabPro Settings, you can export your records as a JSON backup file to your phone storage or Google Drive and restore them anytime without duplicates. Before installing the APK, you can also scan it on VirusTotal for extra peace of mind.",
+                dev_tag: "Sole Owner & Developer",
+                dev_bio: "HishabPro is the exclusive, proprietary intellectual property of Russell Private LTD. We are dedicated to building practical, user-friendly, and reliable mobile software solutions—with HishabPro scheduled for upcoming publication on the Google Play Store.",
+                dev_license_note: '<i class="fa-solid fa-lock text-amber-600"></i><span>Closed-Source Proprietary Software — All rights and source code belong exclusively to Russell Private LTD.</span>',
+                dev_play_btn: "Google Play Store (Coming Soon)",
                 dev_support_btn: "Support & Feedback",
                 cta_bottom_title: "Ready to Simplify Your Daily Calculations?",
-                cta_bottom_sub: "Download HishabPro today directly from our official GitHub release page and experience stress-free personal expense tracking.",
-                cta_bottom_btn: "Get HishabPro APK from GitHub",
-                footer_rights: "All rights reserved.",
-                footer_note: "HishabPro — Built with care to make your lifestyle easier.",
-                toast_title: "Opening GitHub Download...",
-                toast_desc: "Your HishabPro APK download from RussellPrivateLTD/HishabPro is starting.",
+                cta_bottom_sub: "Download the official HishabPro APK today and experience offline tracking with smart JSON backup.",
+                cta_bottom_btn: "Download Official HishabPro APK",
+                footer_rights: "All rights reserved. Proprietary & Closed-Source Software.",
+                footer_note: "HishabPro — Exclusively owned by Russell Private LTD. Publishing soon on Google Play Store.",
+                toast_title: "Starting Official Download...",
+                toast_desc: "Your official HishabPro APK download by Russell Private LTD is starting.",
                 share_toast_title: "Link Copied!",
                 share_toast_desc: "HishabPro official link is ready to share with friends."
             },
@@ -772,13 +772,13 @@
                 btn_share: "শেয়ার",
                 hero_badge: "ব্যক্তিগত আয় ও ব্যয় ব্যবস্থাপনার অ্যাপ",
                 hero_title: 'ব্যক্তিগত আয় ও ব্যয় ট্র্যাকিং <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600">HishabPro</span>-এর সাথে',
-                hero_subtitle: "Russell Private LTD কর্তৃক তৈরি এই অ্যাপটি মূলত আপনার ব্যক্তিগত আয় ও ব্যয় ব্যবস্থাপনার (Personal Income & Expense Management) জন্য ডিজাইন করা হয়েছে—যাতে আপনি সহজেই প্রতিদিনের বাজেট ও খরচ নির্ভুলভাবে এবং অফলাইনে পরিচালনা করতে পারেন।",
-                btn_download_sub: "সরাসরি GitHub থেকে",
-                btn_download_main: "APK ডাউনলোড করুন",
-                btn_github: "গিটহাব রিপোজিটরি",
+                hero_subtitle: "Russell Private LTD-এর সম্পূর্ণ মালিকানাধীন এই অ্যাপটি আপনার ব্যক্তিগত আয় ও ব্যয় ব্যবস্থাপনার জন্য তৈরি—যাতে রয়েছে অফলাইন ট্র্যাকিং, JSON ডাটা ব্যাকআপ সুবিধা এবং শীঘ্রই এটি Google Play Store-এ প্রকাশিত হতে যাচ্ছে।",
+                btn_download_sub: "অফিশিয়াল রিলিজ বিল্ড",
+                btn_download_main: "অফিশিয়াল APK ডাউনলোড",
+                btn_playstore: "শীঘ্রই Google Play Store-এ আসছে",
                 trust_1: "প্রাইভেসি-ফোকাসড ও অফলাইন-ফার্স্ট",
-                trust_2: "অফলাইনে চলে",
-                trust_3: "দ্রুত ও হালকা অ্যাপ",
+                trust_2: "JSON ব্যাকআপ ও রিস্টোর",
+                trust_3: "সম্পূর্ণ মালিকানাধীন সফটওয়্যার",
                 quick_priv_title: "প্রাইভেসি পলিসি ও VirusTotal চেক",
                 quick_priv_desc: "অ্যাপটি সম্পূর্ণ অফলাইনে চলে ও কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না। যেকোনো অ্যাপ ইনস্টল করার আগে বা সন্দেহ হলে HishabPro APK VirusTotal দিয়ে চেক করে নিন।",
                 quick_priv_link: "প্রাইভেসি পলিসি",
@@ -799,19 +799,19 @@
                 feat_subheading: "ব্যক্তিগত আয় ও ব্যয় পরিচালনার জন্য বিশেষভাবে তৈরি—যা সাধারণ মানুষ, শিক্ষার্থী এবং পরিবারের প্রতিদিনের আর্থিক হিসাব সুশৃঙ্খল রাখে।",
                 feat_1_title: "ব্যক্তিগত আয় ও ব্যয় ট্র্যাকিং",
                 feat_1_desc: "কাগজ-কলমের ঝামেলা ভুলে যান। পরিচ্ছন্ন ইন্টারফেসের মাধ্যমে কয়েক সেকেন্ডেই আপনার ব্যক্তিগত আয়, দৈনন্দিন খরচ এবং বাজেটের হিসাব লিখে রাখুন।",
-                feat_2_title: "তাৎক্ষণিক স্বচ্ছতা ও মানসিক প্রশান্তি",
-                feat_2_desc: "আপনার টাকা কোথায় খরচ হচ্ছে তা সহজেই জানুন। স্বয়ংক্রিয় হিসাবের ফলে ভুল হওয়ার কোনো ভয় থাকে না এবং মাসিক বাজেট পরিকল্পনা সহজ হয়।",
-                feat_3_title: "সবার জন্য সহজ ও ব্যবহার উপযোগী",
-                feat_3_desc: "কোনো জটিল অ্যাকাউন্টিং নিয়ম নেই। প্রতিদিনের ব্যক্তিগত আয়-ব্যয়ের হিসাব রাখার জন্য এটি এমনভাবে তৈরি যে কেউ কয়েক মিনিটেই ব্যবহার করতে পারবেন।",
+                feat_2_title: "স্মার্ট JSON ব্যাকআপ ও রিস্টোর",
+                feat_2_desc: "আপনার হিসাবের তথ্য হারানোর কোনো ভয় নেই। সহজেই ফোনের স্টোরেজ বা Google Drive-এ JSON ব্যাকআপ এক্সপোর্ট করুন এবং ডুপ্লিকেট ছাড়াই পূর্বের ডাটা ফিরিয়ে আনুন।",
+                feat_3_title: "৪-ডিজিট অ্যাপ পিন সুরক্ষা",
+                feat_3_desc: "ফোনে আপনার ব্যক্তিগত হিসাব-নিকাশ সুরক্ষিত রাখতে বিকল্প ৪-ডিজিট সিকিউরিটি পিন লক এবং তাৎক্ষণিক অ্যাপ লক করার সুবিধা রয়েছে।",
                 guide_tag: "ধাপে ধাপে নির্দেশিকা",
                 guide_heading: "কীভাবে ডাউনলোড ও ব্যবহার করবেন?",
                 guide_subheading: "আপনার অ্যান্ড্রয়েড ফোনে HishabPro চালু করতে নিচের ৪টি সহজ ধাপ অনুসরণ করুন।",
-                step_1_title: "APK ডাউনলোড করুন",
-                step_1_desc: 'সরাসরি GitHub থেকে অফিশিয়াল অ্যাপ ফাইলটি পেতে এই পেজের "APK ডাউনলোড করুন" বাটনে ক্লিক করুন।',
+                step_1_title: "অফিশিয়াল APK ডাউনলোড",
+                step_1_desc: 'অফিশিয়াল রিলিজ ফাইলটি পেতে এই পেজের "অফিশিয়াল APK ডাউনলোড" বাটনে ক্লিক করুন (শীঘ্রই Google Play Store-এও আসছে)।',
                 step_2_title: "ইনস্টল অনুমতি দিন",
                 step_2_desc: 'ডাউনলোড করা ফাইলটি ওপেন করুন। ফোনে অনুমতি চাইলে ব্রাউজার সেটিংস থেকে "Install from Unknown Sources" চালু করে দিন।',
-                step_3_title: "হিসাব যুক্ত করুন",
-                step_3_desc: "HishabPro অ্যাপটি ওপেন করুন, যোগ (+) বাটনে ট্যাপ করুন এবং আপনার ব্যক্তিগত আয়, দৈনন্দিন খরচ বা বাজেটের তথ্য লিখুন।",
+                step_3_title: "হিসাব যুক্ত ও ব্যাকআপ করুন",
+                step_3_desc: "HishabPro ওপেন করে প্রতিদিনের আয়-ব্যয় লিখুন এবং যেকোনো সময় সেটিংস থেকে JSON ব্যাকআপ সংরক্ষণ করুন।",
                 step_4_title: "নিশ্চিন্তে ট্র্যাক করুন",
                 step_4_desc: "ইন্টারনেট ছাড়াই যেকোনো সময় আপনার মোট হিসাবের সারাংশ দেখুন এবং ব্যক্তিগত অর্থ ব্যবস্থাপনা সুশৃঙ্খল রাখুন।",
                 priv_badge: "প্রাইভেসি-ফোকাসড ও অফলাইন-ফার্স্ট",
@@ -832,19 +832,20 @@
                 faq_1_a: "না। HishabPro সম্পূর্ণ অফলাইনে চলার জন্য তৈরি। একবার ইনস্টল করার পর কোনো ওয়াই-ফাই বা মোবাইল ডাটা ছাড়াই আপনি প্রতিদিনের আয়-ব্যয়ের হিসাব রাখতে পারবেন।",
                 faq_2_q: "আমার হিসাবের তথ্য কি কোনো সার্ভারে জমা হয়?",
                 faq_2_a: "কখনোই না। আপনার সমস্ত তথ্য শুধুমাত্র আপনার নিজের ফোনের স্টোরেজেই সংরক্ষিত থাকে। Russell Private LTD কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না।",
-                faq_3_q: "ইনস্টল করার আগে APK ফাইলটি কীভাবে যাচাই করব?",
-                faq_3_a: "সবসময় আমাদের অফিশিয়াল GitHub রিপোজিটরি (RussellPrivateLTD/HishabPro) থেকে ডাউনলোড করুন। অতিরিক্ত নিশ্চয়তার জন্য ইনস্টল করার আগে VirusTotal-এ ফাইলটি স্ক্যান করে নিতে পারেন।",
-                dev_tag: "ডেভেলপার পরিচিতি",
-                dev_bio: "Russell Private LTD একটি আধুনিক সফটওয়্যার ডেভেলপমেন্ট প্রতিষ্ঠান, যা মানুষের বাস্তব জীবনের সমস্যা সমাধানের জন্য সহজ, কার্যকর এবং বিশ্বস্ত ডিজিটাল টুল তৈরি করে। আমাদের মূল লক্ষ্য হলো প্রযুক্তির সঠিক ব্যবহারের মাধ্যমে সবার দৈনন্দিন জীবনযাত্রাকে আরও সহজ ও সুন্দর করে তোলা।",
-                dev_github_btn: "GitHub প্রোফাইল",
+                faq_3_q: "ডাটা ব্যাকআপ নেওয়া এবং APK যাচাই করার উপায় কী?",
+                faq_3_a: "অ্যাপের সেটিংস থেকে আপনি সহজেই ফোনের স্টোরেজ বা Google Drive-এ JSON ব্যাকআপ এক্সপোর্ট করতে এবং ডুপ্লিকেট ছাড়াই রিস্টোর করতে পারবেন। এছাড়া ইনস্টল করার আগে VirusTotal-এ ফাইলটি স্ক্যান করে নিতে পারেন।",
+                dev_tag: "একক মালিকানা ও ডেভেলপার",
+                dev_bio: "HishabPro অ্যাপটির সম্পূর্ণ মেধাস্বত্ব ও মালিকানা Russell Private LTD-এর অধীনে সংরক্ষিত। মানুষের দৈনন্দিন জীবনযাত্রা সহজ করতে আমরা আধুনিক ও বিশ্বস্ত মোবাইল সফটওয়্যার তৈরি করছি—যা পরবর্তীতে Google Play Store-এ প্রকাশিত হবে।",
+                dev_license_note: '<i class="fa-solid fa-lock text-amber-600"></i><span>ক্লোজড-সোর্স প্রোপ্রাইটারি সফটওয়্যার — এই অ্যাপের সোর্স কোড সবার জন্য উন্মুক্ত নয় এবং এর সম্পূর্ণ মালিকানা Russell Private LTD-এর।</span>',
+                dev_play_btn: "Google Play Store (শীঘ্রই আসছে)",
                 dev_support_btn: "সাপোর্ট ও মতামত",
                 cta_bottom_title: "আপনার প্রতিদিনের হিসাব সহজ করতে প্রস্তুত?",
-                cta_bottom_sub: "আজই আমাদের অফিশিয়াল GitHub রিলিজ পেজ থেকে সরাসরি HishabPro ডাউনলোড করুন এবং ঝামেলামুক্ত ব্যক্তিগত আয়-ব্যয় ট্র্যাকিং শুরু করুন।",
-                cta_bottom_btn: "GitHub থেকে HishabPro APK নিন",
-                footer_rights: "সর্বস্বত্ব সংরক্ষিত।",
-                footer_note: "HishabPro — আপনার জীবনযাত্রা সহজ করার লক্ষ্যে নির্মিত।",
-                toast_title: "GitHub ডাউনলোড চালু হচ্ছে...",
-                toast_desc: "RussellPrivateLTD/HishabPro থেকে আপনার APK ডাউনলোড শুরু হচ্ছে।",
+                cta_bottom_sub: "আজই অফিশিয়াল HishabPro APK ডাউনলোড করুন এবং স্মার্ট JSON ব্যাকআপসহ অফলাইন ট্র্যাকিং শুরু করুন।",
+                cta_bottom_btn: "অফিশিয়াল HishabPro APK ডাউনলোড করুন",
+                footer_rights: "সর্বস্বত্ব সংরক্ষিত। সম্পূর্ণ মালিকানাধীন ও ক্লোজড-সোর্স সফটওয়্যার।",
+                footer_note: "HishabPro — Russell Private LTD কর্তৃক সম্পূর্ণ মালিকানাধীন। শীঘ্রই Google Play Store-এ প্রকাশিত হচ্ছে।",
+                toast_title: "অফিশিয়াল ডাউনলোড শুরু হচ্ছে...",
+                toast_desc: "Russell Private LTD-এর অফিশিয়াল HishabPro APK ডাউনলোড শুরু হচ্ছে।",
                 share_toast_title: "লিংক কপি হয়েছে!",
                 share_toast_desc: "HishabPro-এর অফিশিয়াল লিংক বন্ধুদের সাথে শেয়ার করার জন্য কপি করা হয়েছে।"
             },
@@ -857,13 +858,13 @@
                 btn_share: "शेयर",
                 hero_badge: "व्यक्तिगत आय और खर्च प्रबंधन ऐप",
                 hero_title: '<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600">HishabPro</span> के साथ व्यक्तिगत आय और खर्च ट्रैकिंग',
-                hero_subtitle: "Russell Private LTD द्वारा निर्मित यह ऐप विशेष रूप से व्यक्तिगत आय और खर्च प्रबंधन (Personal Income & Expense Management) के लिए डिज़ाइन किया गया है—ताकि आप बिना इंटरनेट के अपने दैनिक बजट और खर्चों का सटीक हिसाब रख सकें।",
-                btn_download_sub: "सीधे GitHub से",
-                btn_download_main: "अभी APK डाउनलोड करें",
-                btn_github: "GitHub रिपॉजिटरी देखें",
+                hero_subtitle: "Russell Private LTD के पूर्ण स्वामित्व वाला यह ऐप व्यक्तिगत आय और खर्च प्रबंधन के लिए बनाया गया है—जिसमें ऑफलाइन ट्रैकिंग, JSON डेटा बैकअप और जल्द ही Google Play Store पर प्रकाशन शामिल है।",
+                btn_download_sub: "आधिकारिक रिलीज़ बिल्ड",
+                btn_download_main: "आधिकारिक APK डाउनलोड करें",
+                btn_playstore: "जल्द ही Google Play Store पर",
                 trust_1: "प्राइवेसी-फोकस्ड और ऑफलाइन-फर्स्ट",
-                trust_2: "ऑफलाइन काम करता है",
-                trust_3: "तेज़ और हल्का ऐप",
+                trust_2: "JSON बैकअप और रिस्टोर",
+                trust_3: "पूर्ण स्वामित्व वाला सॉफ्टवेयर",
                 quick_priv_title: "प्राइवेसी पॉलिसी और VirusTotal जांच",
                 quick_priv_desc: "ऐप पूरी तरह ऑफलाइन चलता है और कोई व्यक्तिगत डेटा एकत्र नहीं करता। संदेह होने या किसी भी ऐप को इंस्टॉल करने से पहले VirusTotal से स्कैन करें।",
                 quick_priv_link: "प्राइवेसी पॉलिसी",
@@ -884,19 +885,19 @@
                 feat_subheading: "व्यक्तिगत आय और खर्च प्रबंधन के लिए निर्मित—जो व्यक्तियों, छात्रों और परिवारों को रोजमर्रा के बजट को व्यवस्थित रखने में मदद करता है।",
                 feat_1_title: "व्यक्तिगत आय और खर्च ट्रैकिंग",
                 feat_1_desc: "कागज-कलम की उलझन को अलविदा कहें। साफ-सुथरे इंटरफ़ेस के साथ सेकंडों में अपनी व्यक्तिगत आय, दैनिक खर्च और बजट का रिकॉर्ड रखें।",
-                feat_2_title: "तुरंत स्पष्टता और मानसिक शांति",
-                feat_2_desc: "जानें कि आपका पैसा कहाँ खर्च हो रहा है। स्वचालित गणना से मानवीय गलतियाँ समाप्त होती हैं और मासिक बजट की योजना बनाना आसान होता है।",
-                feat_3_title: "सभी के लिए सरल और उपयोगी",
-                feat_3_desc: "कोई जटिल अकाउंटिंग नियम नहीं। रोजमर्रा के व्यक्तिगत पैसों के प्रबंधन के लिए डिज़ाइन किया गया, जिसे कोई भी मिनटों में चलाना सीख सकता है।",
+                feat_2_title: "स्मार्ट JSON बैकअप और रिस्टोर",
+                feat_2_desc: "अपना वित्तीय रिकॉर्ड कभी न खोएं। आसानी से फोन स्टोरेज या Google Drive पर JSON बैकअप एक्सपोर्ट करें और बिना डुप्लिकेट के डेटा रिस्टोर करें।",
+                feat_3_title: "4-अंकीय ऐप पिन सुरक्षा",
+                feat_3_desc: "अपने फोन पर व्यक्तिगत हिसाब को सुरक्षित रखने के लिए वैकल्पिक 4-अंकीय सुरक्षा पिन लॉक और तुरंत लॉक करने की सुविधा उपलब्ध है।",
                 guide_tag: "स्टेप-बाय-स्टेप गाइड",
                 guide_heading: "HishabPro डाउनलोड और उपयोग कैसे करें",
                 guide_subheading: "अपने एंड्रॉइड फोन पर शुरू करने के लिए इन 4 आसान चरणों का पालन करें।",
-                step_1_title: "APK डाउनलोड करें",
-                step_1_desc: 'सीधे GitHub से आधिकारिक फ़ाइल प्राप्त करने के लिए इस पेज पर "अभी APK डाउनलोड करें" बटन पर क्लिक करें।',
+                step_1_title: "आधिकारिक APK डाउनलोड करें",
+                step_1_desc: 'आधिकारिक रिलीज़ फ़ाइल प्राप्त करने के लिए इस पेज पर "आधिकारिक APK डाउनलोड करें" बटन पर क्लिक करें (जल्द ही Google Play Store पर भी आ रहा है)।',
                 step_2_title: "इंस्टॉलेशन की अनुमति दें",
                 step_2_desc: 'डाउनलोड की गई फ़ाइल खोलें। यदि एंड्रॉइड द्वारा पूछा जाए, तो ब्राउज़र सेटिंग्स में "Install from Unknown Sources" चालू करें।',
-                step_3_title: "अपना हिसाब जोड़ें",
-                step_3_desc: "HishabPro खोलें, जोड़ें (+) बटन दबाएं और अपनी व्यक्तिगत आय, दैनिक खर्च या बजट विवरण दर्ज करें।",
+                step_3_title: "हिसाब जोड़ें और बैकअप लें",
+                step_3_desc: "HishabPro खोलें, दैनिक आय-खर्च दर्ज करें और अपने रिकॉर्ड सुरक्षित रखने के लिए कभी भी JSON बैकअप एक्सपोर्ट करें।",
                 step_4_title: "ट्रैक करें और निश्चिंत रहें",
                 step_4_desc: "बिना इंटरनेट के कभी भी अपना कुल सारांश देखें और अपने व्यक्तिगत वित्त को पूरी तरह व्यवस्थित रखें।",
                 priv_badge: "प्राइवेसी-फोकस्ड और ऑफलाइन-फर्स्ट",
@@ -917,19 +918,20 @@
                 faq_1_a: "नहीं। HishabPro पूरी तरह ऑफलाइन काम करने के लिए बनाया गया है। इंस्टॉल करने के बाद आप बिना इंटरनेट के अपने दैनिक खर्च और आय का हिसाब रख सकते हैं।",
                 faq_2_q: "क्या मेरा वित्तीय डेटा किसी सर्वर पर अपलोड होता है?",
                 faq_2_a: "कभी नहीं। आपका सारा रिकॉर्ड केवल आपके अपने स्मार्टफोन में सुरक्षित रहता है। Russell Private LTD कोई व्यक्तिगत डेटा एकत्र नहीं करता।",
-                faq_3_q: "इंस्टॉल करने से पहले मैं APK फ़ाइल की जांच कैसे कर सकता हूँ?",
-                faq_3_a: "हमेशा हमारी आधिकारिक GitHub रिपॉजिटरी (RussellPrivateLTD/HishabPro) से ही डाउनलोड करें। अतिरिक्त सुरक्षा के लिए आप इंस्टॉल करने से पहले VirusTotal पर फ़ाइल स्कैन कर सकते हैं।",
-                dev_tag: "डेवलपर के बारे में",
-                dev_bio: "Russell Private LTD एक आधुनिक सॉफ्टवेयर डेवलपमेंट पहल है, जो व्यावहारिक, उपयोगकर्ता के अनुकूल और विश्वसनीय डिजिटल टूल बनाने के लिए समर्पित है। हमारा मुख्य सिद्धांत स्वच्छ तकनीक के माध्यम से रोजमर्रा की समस्याओं को हल करना और आधुनिक जीवनशैली को सभी के लिए सरल बनाना है।",
-                dev_github_btn: "GitHub प्रोफ़ाइल",
+                faq_3_q: "मैं डेटा बैकअप कैसे ले सकता हूँ और APK की जांच कैसे करूँ?",
+                faq_3_a: "ऐप की सेटिंग्स से आप आसानी से फोन स्टोरेज या Google Drive पर JSON बैकअप एक्सपोर्ट कर सकते हैं और बिना डुप्लिकेट के रिस्टोर कर सकते हैं। इंस्टॉल करने से पहले आप VirusTotal पर फ़ाइल स्कैन भी कर सकते हैं।",
+                dev_tag: "एकमात्र स्वामी और डेवलपर",
+                dev_bio: "HishabPro का संपूर्ण स्वामित्व और बौद्धिक संपदा अधिकार Russell Private LTD के पास सुरक्षित हैं। हम व्यावहारिक और विश्वसनीय मोबाइल सॉफ्टवेयर बनाते हैं—और HishabPro जल्द ही Google Play Store पर प्रकाशित किया जाएगा।",
+                dev_license_note: '<i class="fa-solid fa-lock text-amber-600"></i><span>क्लोज्ड-सोर्स प्रोप्राइटरी सॉफ्टवेयर — इसका सोर्स कोड सार्वजनिक नहीं है और संपूर्ण स्वामित्व Russell Private LTD के पास है।</span>',
+                dev_play_btn: "Google Play Store (जल्द आ रहा है)",
                 dev_support_btn: "सहायता और प्रतिक्रिया",
                 cta_bottom_title: "क्या आप अपनी दैनिक गणनाओं को सरल बनाने के लिए तैयार हैं?",
-                cta_bottom_sub: "आज ही हमारे आधिकारिक GitHub रिलीज़ पेज से सीधे HishabPro डाउनलोड करें और तनाव-मुक्त व्यक्तिगत खर्च ट्रैकिंग का अनुभव करें।",
-                cta_bottom_btn: "GitHub से HishabPro APK प्राप्त करें",
-                footer_rights: "सर्वाधिकार सुरक्षित।",
-                footer_note: "HishabPro — आपकी जीवनशैली को आसान बनाने के लिए निर्मित।",
-                toast_title: "GitHub डाउनलोड शुरू हो रहा है...",
-                toast_desc: "RussellPrivateLTD/HishabPro से आपका APK डाउनलोड प्रारंभ हो रहा है।",
+                cta_bottom_sub: "आज ही आधिकारिक HishabPro APK डाउनलोड करें और स्मार्ट JSON बैकअप के साथ ऑफलाइन ट्रैकिंग का अनुभव करें।",
+                cta_bottom_btn: "आधिकारिक HishabPro APK डाउनलोड करें",
+                footer_rights: "सर्वाधिकार सुरक्षित। पूर्ण स्वामित्व और क्लोज्ड-सोर्स सॉफ्टवेयर।",
+                footer_note: "HishabPro — Russell Private LTD के पूर्ण स्वामित्व में। जल्द ही Google Play Store पर आ रहा है।",
+                toast_title: "आधिकारिक डाउनलोड शुरू हो रहा है...",
+                toast_desc: "Russell Private LTD द्वारा आधिकारिक HishabPro APK डाउनलोड प्रारंभ हो रहा है।",
                 share_toast_title: "लिंक कॉपी हो गया!",
                 share_toast_desc: "दोस्तों के साथ शेयर करने के लिए HishabPro का आधिकारिक लिंक कॉपी कर लिया गया है।"
             }
